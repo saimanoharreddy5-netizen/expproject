@@ -1,0 +1,3 @@
+com\eduportal\apigateway\ApiGatewayApplication.class
+com\eduportal\apigateway\filter\JwtAuthenticationFilter.class
+com\eduportal\apigateway\security\JwtUtil.class

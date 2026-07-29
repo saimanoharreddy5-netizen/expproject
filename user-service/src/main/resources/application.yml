@@ -1,0 +1,38 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: user-service
+
+  datasource:
+    url: jdbc:mysql://localhost:3306/edu_users?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+    username: eduportal
+    password: eduportal123
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    hibernate:
+      # validate: checks schema matches entities (use in prod)
+      # update: auto creates/alters tables (use in dev only)
+      # create-drop: drops and recreates tables on every start
+      ddl-auto: update
+
+    # Shows generated SQL in the console
+    show-sql: true
+
+    properties:
+      hibernate:
+        # Makes SQL easier to read in the console
+        format_sql: true
+
+# JWT configuration
+# In production, keep the secret in environment variables or a secrets manager
+jwt:
+  secret: 404E635266556A586E3272357538782F413F4428472B4B6250645367566B5970
+  expiration-ms: 86400000  # 24 hours
+
+logging:
+  level:
+    com.eduportal: DEBUG
+    org.springframework.security: DEBUG

@@ -1,0 +1,63 @@
+server:
+  port: 8888
+
+spring:
+  application:
+    name: api-gateway
+
+  cloud:
+    gateway:
+      # Global CORS config - allows frontend apps to call the gateway
+      globalcors:
+        cors-configurations:
+          '[/**]':
+            allowedOrigins: "*"
+            allowedMethods: "*"
+            allowedHeaders: "*"
+
+      routes:
+        # ── User Service ────────────────────────────────────────────────────
+        - id: user-service-auth
+          uri: http://localhost:8081
+          predicates:
+            - Path=/api/auth/**
+
+        - id: user-service-users
+          uri: http://localhost:8081
+          predicates:
+            - Path=/api/users/**
+
+        # ── Course Service ───────────────────────────────────────────────────
+        - id: course-service-categories
+          uri: http://localhost:8082
+          predicates:
+            - Path=/api/categories/**
+
+        - id: course-service-courses
+          uri: http://localhost:8082
+          predicates:
+            - Path=/api/courses/**
+
+        - id: course-service-modules
+          uri: http://localhost:8082
+          predicates:
+            - Path=/api/modules/**
+
+        - id: course-service-lessons
+          uri: http://localhost:8082
+          predicates:
+            - Path=/api/lessons/**
+
+        # ── Enrollment Service ───────────────────────────────────────────────
+        - id: enrollment-service
+          uri: http://localhost:8083
+          predicates:
+            - Path=/api/enrollments/**
+
+jwt:
+  secret: 404E635266556A586E3272357538782F413F4428472B4B6250645367566B5970
+
+logging:
+  level:
+    com.eduportal: DEBUG
+    org.springframework.cloud.gateway: DEBUG

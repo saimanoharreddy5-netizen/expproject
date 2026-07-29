@@ -1,0 +1,25 @@
+server:
+  port: 8084
+
+spring:
+  application:
+    name: notification-service
+
+  kafka:
+    bootstrap-servers: localhost:9092
+    consumer:
+      group-id: notification-service-group
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+      properties:
+        spring.json.trusted.packages: "com.eduportal.notificationservice.event"
+        spring.json.value.default.type: "com.eduportal.notificationservice.event.EnrollmentEvent"
+
+kafka:
+  topics:
+    enrollment-events: enrollment-events
+
+logging:
+  level:
+    com.eduportal: DEBUG

@@ -1,0 +1,44 @@
+server:
+  port: 8082
+
+spring:
+  application:
+    name: course-service
+
+  datasource:
+    url: jdbc:mysql://localhost:3306/edu_courses?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+    username: eduportal
+    password: eduportal123
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.MySQLDialect
+
+  # Use simple in-memory cache by default (no Redis needed locally)
+  # Change to: spring.cache.type: redis  when Redis is available
+  cache:
+    type: simple
+
+  # Redis config (used when cache.type = redis)
+  data:
+    redis:
+      host: localhost
+      port: 6379
+
+jwt:
+  secret: 404E635266556A586E3272357538782F413F4428472B4B6250645367566B5970
+
+# URL of user-service for Feign client calls
+client:
+  user-service:
+    url: http://localhost:8081
+
+logging:
+  level:
+    com.eduportal: DEBUG
